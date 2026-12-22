@@ -16,3 +16,9 @@ Dégustations mises en avant (beaucoup de places achetées en ligne) :
 - **Accueil** : encart « Offrez une dégustation » juste sous « Un coffret pour chaque budget », au-dessus du bon cadeau, avec 4 boutons Whisky / Rhum / Gin (39,50 €) et Bières (29,50 €) vers les places, et un lien vers toutes les séances (dont les « Expert »). Fonction `blocOffrirDegustation`.
 - **Fiches whisky, rhum, gin et bière** : sous le bouton panier, encadré « Envie de comparer plusieurs whiskies ? Séance dégustation whisky avec nos cavistes, 39,50 € la place, envoyée par mail » + bouton « Découvrir ». Le type est déduit du fil d'Ariane (Whiskies, Rhums, Gins, Bières), ou du nom si la fiche est rangée seulement dans « Accueil ». Pas d'encadré sur les coffrets, calendriers, chocolats, sauces, etc. Fonction `rappelDegustationFiche`, liste `SEANCES` (prix et liens à mettre à jour si les tarifs changent).
 - Fichiers renommés abc-v193 → abc-v194. Retour arrière : réinstaller `abcdesign-1.9.3.zip` (historique Git).
+
+# abcdesign 1.9.5 (22/12/2026), installé sur abcterroirs.com
+
+- Les 8 places étaient déjà dans la catégorie « Idées cadeaux Noël » (172), mais le rayon est trié par prix croissant : elles tombaient pages 2 à 5 sur 7.
+- L'encart « Offrez une dégustation » (même bloc que sur l'accueil) est maintenant aussi en tête du rayon Noël, au-dessus du bon cadeau (fonction `bonsDansNoel`).
+- Fichiers renommés abc-v194 → abc-v195.

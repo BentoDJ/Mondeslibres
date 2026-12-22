@@ -670,6 +670,8 @@
     if (!document.body.classList.contains('category-id-172') || document.querySelector('.abc-bons')) return;
     var ancre = document.querySelector('#js-product-list-header, .block-category');
     if (ancre) ancre.parentNode.insertBefore(blocBonsCadeaux(), ancre.nextSibling);
+    // places de dégustation en tête du rayon Noël, au-dessus du bon cadeau (22/12/2026)
+    if (ancre) ancre.parentNode.insertBefore(blocOffrirDegustation(), ancre.nextSibling);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bonsDansNoel); else bonsDansNoel();
 
