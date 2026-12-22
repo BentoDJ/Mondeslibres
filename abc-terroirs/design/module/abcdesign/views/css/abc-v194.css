@@ -977,3 +977,16 @@ html.abc-porte-ouverte, html.abc-porte-ouverte body { overflow: hidden; }
 .abc-bons__bon span { font-size: 13px; opacity: .9; }
 .abc-bons__bon strong { font-size: 28px; line-height: 1.1; }
 @media (max-width: 767px) { .abc-bons { grid-template-columns: 1fr; margin: 8px 15px 32px; padding: 20px; } .abc-bons__choix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 15. Dégustations mises en avant (1.9.4) */
+.abc-offrir-deg { margin-bottom: 24px; border-color: var(--abc-olive); }
+.abc-bons__bon em { font-style: normal; font-size: 13px; margin-top: 2px; opacity: .95; }
+.abc-offrir-deg .abc-bons__bon strong { font-size: 24px; }
+.abc-offrir-deg__plus { margin-top: 10px !important; }
+.abc-offrir-deg__plus a { color: var(--abc-olive) !important; font-weight: 600; text-decoration: underline; }
+.abc-rappel-deg { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; padding: 12px 14px; background: var(--abc-cream); border: 1px solid var(--abc-line); border-left: 4px solid var(--abc-olive); border-radius: var(--abc-radius); font-size: 14px; line-height: 1.4; color: var(--abc-ink); }
+.abc-rappel-deg__ico { font-size: 22px; }
+.abc-rappel-deg__txt { flex: 1; }
+.abc-rappel-deg__btn { flex: none; padding: 8px 14px; border-radius: 999px; background: var(--abc-olive); color: #fff !important; font-weight: 600; text-decoration: none !important; white-space: nowrap; }
+.abc-rappel-deg__btn:hover { filter: brightness(1.08); }
+@media (max-width: 767px) { .abc-rappel-deg { flex-wrap: wrap; } .abc-rappel-deg__btn { width: 100%; text-align: center; } }

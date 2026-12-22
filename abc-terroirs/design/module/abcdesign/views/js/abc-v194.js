@@ -435,6 +435,7 @@
         budgets.parentNode.insertBefore(deg, budgets.nextSibling);
         // Encart « Cadeau de dernière minute » : les bons cadeaux (demande de Bento, 26/11/2026)
         budgets.parentNode.insertBefore(blocBonsCadeaux(), budgets.nextSibling);
+        budgets.parentNode.insertBefore(blocOffrirDegustation(), budgets.nextSibling);
         // La vidéo ne se charge et ne démarre (sans le son) que lorsqu'elle arrive à l'écran
         var vd = deg.querySelector('video');
         if (vd && 'IntersectionObserver' in window) {
@@ -1190,4 +1191,50 @@
     new MutationObserver(function () { clearTimeout(attenteL); attenteL = setTimeout(livraisonPlaces, 120); })
       .observe(document.body, { childList: true, subtree: true });
   });
+
+  // 15. Places de dégustation mises en avant (demande du 22/12/2026, beaucoup d'achats en ligne)
+  //     a) encart « Offrez une dégustation » en haut de l'accueil, juste sous « Un coffret pour chaque budget »
+  //     b) rappel sous le bouton panier des fiches whisky, rhum, gin et bière
+  var SEANCES = {
+    whisky: { nom: 'whisky', prix: '39,50 €', url: 'attention/372-1-place-seance-degustation-whisky.html', expert: 'attention/582-1-place-seance-degustation-whisky-expert.html', prixExpert: '59,50 €' },
+    rhum:   { nom: 'rhum', prix: '39,50 €', url: 'attention/373-1-place-seance-degustation-rhum.html', expert: 'attention/583-1-place-seance-degustation-rhum-expert.html', prixExpert: '59,50 €' },
+    gin:    { nom: 'gin', prix: '39,50 €', url: 'attention/374-1-place-seance-degustation-gin.html', expert: 'degustations-sur-mesure-/584-1-place-seance-degustation-gins-expert.html', prixExpert: '59,50 €' },
+    biere:  { nom: 'bières artisanales', prix: '29,50 €', url: 'attention/585-1-place-seance-initiation-aux-bieres-artisanales.html', expert: 'nos-prestations-autres/586-1-place-seance-expert-bieres-artisanales.html', prixExpert: '39,50 €' }
+  };
+  function blocOffrirDegustation() {
+    var choix = [['Whisky', SEANCES.whisky], ['Rhum', SEANCES.rhum], ['Gin', SEANCES.gin], ['Bières', SEANCES.biere]];
+    return el('section', 'abc-bons abc-offrir-deg',
+      '<div class="abc-bons__txt"><p class="abc-deg-home__k">Idée cadeau · reçue par mail</p><h2>Offrez une dégustation</h2>' +
+      '<p>Une séance de 2 h avec nos cavistes, dans l\'une de nos boutiques nantaises. La place est envoyée par mail sous forme de carte cadeau : parfaite à glisser sous le sapin, même à la dernière minute.</p>' +
+      '<p class="abc-offrir-deg__plus"><a href="' + BASE + '162-degustations-sur-mesure-">Toutes les séances, dont les « Expert » →</a></p></div>' +
+      '<div class="abc-bons__choix">' + choix.map(function (c) {
+        return '<a class="abc-bons__bon" href="' + BASE + c[1].url + '"><span>Séance</span><strong>' + c[0] + '</strong><em>' + c[1].prix + '</em></a>';
+      }).join('') + '</div>');
+  }
+  function rappelDegustationFiche() {
+    var body = document.body;
+    if (!body.classList.contains('page-product') || document.querySelector('.abc-rappel-deg')) return;
+    var id = +((body.className.match(/\bproduct-id-(\d+)\b/) || [])[1]);
+    if (PLACES_DEGUSTATION.indexOf(id) > -1) return;
+    var fil = [].slice.call(document.querySelectorAll('.breadcrumb li')).map(function (li) { return li.textContent.trim().toLowerCase(); });
+    fil.pop(); // le produit lui-même
+    var nom = ((document.querySelector('#main h1') || {}).textContent || '').toLowerCase();
+    if (/coffret|bon cadeau|calendrier|verre|carafe|chocolat|sauce|confiture|caramel/.test(nom)) return;
+    var type = null;
+    if (fil.some(function (c) { return /^whisk/.test(c); }) || (!fil.some(function (c) { return /alcool|bière/.test(c); }) && /\bwhisk/.test(nom))) type = 'whisky';
+    else if (fil.some(function (c) { return /^rhum/.test(c); }) || (fil.length < 2 && /\brhum\b/.test(nom))) type = 'rhum';
+    else if (fil.some(function (c) { return /^gins?$/.test(c); }) || (fil.length < 2 && /\bgins?\b/.test(nom))) type = 'gin';
+    else if (fil.some(function (c) { return /^bières?$/.test(c); }) || (fil.length < 2 && /\bbières?\b/.test(nom))) type = 'biere';
+    if (!type) return;
+    var s = SEANCES[type];
+    var ancre = document.querySelector('#main .product-add-to-cart');
+    if (!ancre) return;
+    var r = el('div', 'abc-rappel-deg',
+      '<span class="abc-rappel-deg__ico" aria-hidden="true">🥃</span>' +
+      '<span class="abc-rappel-deg__txt"><strong>Envie de comparer plusieurs ' + ({ whisky: 'whiskies', rhum: 'rhums', gin: 'gins', biere: 'bières' })[type] + ' ?</strong> ' +
+      'Séance dégustation ' + s.nom + ' avec nos cavistes, <b>' + s.prix + '</b> la place, envoyée par mail.</span>' +
+      '<a class="abc-rappel-deg__btn" href="' + BASE + s.url + '">Découvrir</a>');
+    ancre.parentNode.insertBefore(r, ancre.nextSibling);
+  }
+  ready(rappelDegustationFiche);
 })();

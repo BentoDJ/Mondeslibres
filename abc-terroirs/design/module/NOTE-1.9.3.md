@@ -8,3 +8,11 @@ Demande de Davy : sur les places de dégustation, les clients ne comprenaient pa
 - Installé par Modules → Gestionnaire de modules → Installer un module (`abcdesign-1.9.3.zip`). Vérifié sur les 8 fiches + 2 fiches normales, sans erreur de script.
 - Pour ajouter une nouvelle séance : ajouter son n° de fiche à `PLACES_DEGUSTATION`, refaire le zip et le réinstaller.
 - Retour arrière : réinstaller la 1.9.2 depuis la branche claude/etre-ici-changement-jqo6dw.
+
+# abcdesign 1.9.4 (22/12/2026), installé sur abcterroirs.com
+
+Dégustations mises en avant (beaucoup de places achetées en ligne) :
+
+- **Accueil** : encart « Offrez une dégustation » juste sous « Un coffret pour chaque budget », au-dessus du bon cadeau, avec 4 boutons Whisky / Rhum / Gin (39,50 €) et Bières (29,50 €) vers les places, et un lien vers toutes les séances (dont les « Expert »). Fonction `blocOffrirDegustation`.
+- **Fiches whisky, rhum, gin et bière** : sous le bouton panier, encadré « Envie de comparer plusieurs whiskies ? Séance dégustation whisky avec nos cavistes, 39,50 € la place, envoyée par mail » + bouton « Découvrir ». Le type est déduit du fil d'Ariane (Whiskies, Rhums, Gins, Bières), ou du nom si la fiche est rangée seulement dans « Accueil ». Pas d'encadré sur les coffrets, calendriers, chocolats, sauces, etc. Fonction `rappelDegustationFiche`, liste `SEANCES` (prix et liens à mettre à jour si les tarifs changent).
+- Fichiers renommés abc-v193 → abc-v194. Retour arrière : réinstaller `abcdesign-1.9.3.zip` (historique Git).
