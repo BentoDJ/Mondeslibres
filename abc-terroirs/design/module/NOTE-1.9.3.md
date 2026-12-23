@@ -22,3 +22,8 @@ Dégustations mises en avant (beaucoup de places achetées en ligne) :
 - Les 8 places étaient déjà dans la catégorie « Idées cadeaux Noël » (172), mais le rayon est trié par prix croissant : elles tombaient pages 2 à 5 sur 7.
 - L'encart « Offrez une dégustation » (même bloc que sur l'accueil) est maintenant aussi en tête du rayon Noël, au-dessus du bon cadeau (fonction `bonsDansNoel`).
 - Fichiers renommés abc-v194 → abc-v195.
+
+# abcdesign 1.9.6 (23/12/2026), préparé, pas encore installé
+
+- Demande de Spi & Bi : sur les fiches de places de dégustation, « Comment réserver ? » passe à 3 étapes : 1. Achetez vos places en ligne. 2. **Recevez votre ou vos bons par mail.** 3. Choisissez votre date (téléphone, e-mail ou message).
+- Fichiers renommés abc-v195 → abc-v196. À installer : Modules → Installer un module → `abcdesign-1.9.6.zip`.

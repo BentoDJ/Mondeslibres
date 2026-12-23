@@ -488,7 +488,7 @@
         // Dégustation : rappeler qu'après l'achat, la date se choisit par téléphone
         var help = isDeg
           ? el('div', 'abc-product-help abc-product-help--deg',
-            '<strong>Comment réserver ?</strong><ol class="abc-steps"><li>Achetez vos places en ligne.</li><li>Choisissez votre date : <a href="tel:+33255547980">02 55 54 79 80</a>, <a href="mailto:abc3ladmirault@yahoo.com">e-mail</a> ou <a href="' + BASE + 'nous-contacter">message</a>.</li></ol>')
+            '<strong>Comment réserver ?</strong><ol class="abc-steps"><li>Achetez vos places en ligne.</li><li>Recevez votre ou vos bons par mail.</li><li>Choisissez votre date : <a href="tel:+33255547980">02 55 54 79 80</a>, <a href="mailto:abc3ladmirault@yahoo.com">e-mail</a> ou <a href="' + BASE + 'nous-contacter">message</a>.</li></ol>')
           : el('p', 'abc-product-help',
             'Envie d\'un coffret personnalisé ou d\'une commande pour votre entreprise ? ' +
             '<a href="' + BASE + 'nous-contacter">Contactez-nous</a> ou appelez le <a href="tel:+33240897626">' + TEL + '</a>.');
