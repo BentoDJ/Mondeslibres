@@ -23,7 +23,7 @@ Dégustations mises en avant (beaucoup de places achetées en ligne) :
 - L'encart « Offrez une dégustation » (même bloc que sur l'accueil) est maintenant aussi en tête du rayon Noël, au-dessus du bon cadeau (fonction `bonsDansNoel`).
 - Fichiers renommés abc-v194 → abc-v195.
 
-# abcdesign 1.9.6 (23/12/2026), préparé, pas encore installé
+# abcdesign 1.9.6 (23/12/2026), installé sur abcterroirs.com
 
 - Demande de Spi & Bi : sur les fiches de places de dégustation, « Comment réserver ? » passe à 3 étapes : 1. Achetez vos places en ligne. 2. **Recevez votre ou vos bons par mail.** 3. Choisissez votre date (téléphone, e-mail ou message).
-- Fichiers renommés abc-v195 → abc-v196. À installer : Modules → Installer un module → `abcdesign-1.9.6.zip`.
+- Fichiers renommés abc-v195 → abc-v196. Installé par Modules → Installer un module (`abcdesign-1.9.6.zip`), vérifié sur les fiches 372 et 585.
